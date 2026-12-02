@@ -36,6 +36,7 @@ class StudyChampService {
   }
 
   async createBoard({ interaction, responder, attachment }) {
+    responder.useComponentsV2();
     const { rows, ranking } = parseStudyChampCsv(await downloadAttachment(attachment));
     const topRows = ranking.slice(0, TOP_COUNT);
     const datesEn = computeDateRange();

@@ -3,7 +3,9 @@ const { MessageFlags } = require("discord.js");
 function stripFlagsForEdit(payload) {
   if (!payload || typeof payload !== "object") return payload;
   const { flags, ...rest } = payload;
-  return rest;
+  // A deferred callback can only carry EPHEMERAL, so the message becomes V2 on this edit.
+  if (!(messageFlagBits(flags) & MessageFlags.IsComponentsV2)) return rest;
+  return { ...rest, flags: MessageFlags.IsComponentsV2 };
 }
 
 class InteractionResponder {
@@ -12,6 +14,7 @@ class InteractionResponder {
     this.pending = Promise.resolve();
     this.deferMode = null;
     this.forceAcknowledged = false;
+    this.componentsV2 = false;
     this.raw = {
       deferReply: interaction.deferReply?.bind(interaction),
       deferUpdate: interaction.deferUpdate?.bind(interaction),
@@ -26,16 +29,19 @@ class InteractionResponder {
     return this.interaction.deferred || this.interaction.replied || this.forceAcknowledged;
   }
 
+  useComponentsV2() {
+    this.componentsV2 = true;
+  }
+
   async defer(visibility) {
     await this.serialized(async () => {
       if (this.acknowledged) return;
       this.deferMode = "reply";
+      const flags =
+        (visibility === "private" ? MessageFlags.Ephemeral : 0) |
+        (this.componentsV2 ? MessageFlags.IsComponentsV2 : 0);
       try {
-        await this.raw.deferReply(
-          visibility === "private"
-            ? { flags: MessageFlags.Ephemeral | MessageFlags.IsComponentsV2 }
-            : { flags: MessageFlags.IsComponentsV2 },
-        );
+        await this.raw.deferReply(flags ? { flags } : {});
       } catch (error) {
         if (error.code === 10062 || error.code === 10008) {
           this.forceAcknowledged = true;
@@ -52,7 +58,9 @@ class InteractionResponder {
       try {
         if (!this.raw.deferUpdate) {
           this.deferMode = "reply";
-          await this.raw.deferReply({ flags: MessageFlags.Ephemeral | MessageFlags.IsComponentsV2 });
+          await this.raw.deferReply({
+            flags: MessageFlags.Ephemeral | MessageFlags.IsComponentsV2,
+          });
           return;
         }
         this.deferMode = "update";
