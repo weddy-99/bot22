@@ -230,6 +230,25 @@ Rules:
 - Claim updates owner ID, clears the claimer from co-owner list, and reapplies
   permissions.
 
+## Camera Room
+
+A guild can mark one permanent voice channel as a camera room with `/camera channel:`.
+
+- Members in that room with `selfVideo` false get a DM at once and a single grace window
+  (`cameraGraceSeconds`, default 60) before they are disconnected.
+- When that DM cannot be delivered, the same warning is posted in the room with a mention
+  of the member.
+- Opening the camera cancels the window, and switching the camera off again while inside
+  starts a fresh window from that moment.
+- Pending windows are stored in `CameraGatePending` with an absolute `deadlineAt`, so a
+  restart resumes the remaining time instead of starting over.
+- Messages are plain text from `camera.dm_warn` and `camera.dm_kick`. A failed DM falls back
+  to `camera.mention` and `camera.mention_kick` in the room, and the removal still happens.
+- The service lives in `src/modules/tempvc/services/camera-gate.service.js` and is wired
+  through `src/modules/tempvc/events/voice-state-camera.js`, which listens on its own
+  `voiceStateUpdate` because `handleVoiceStateUpdate` ignores updates where the channel
+  did not change.
+
 ## Common Failure Points
 
 - Bot lacks Manage Channels or Move Members.

@@ -19,6 +19,7 @@ with MongoDB, optional BullMQ/Redis jobs, and a small modular handler system.
 
 - Creates temporary voice rooms from a Join-to-Create channel.
 - Deletes empty rooms and linked text channels.
+- Enforces an open camera in a designated voice room, warning the member right away and removing them after one minute with the camera still off.
 - Recovers active rooms after restart.
 - Moves users who were left in Join-to-Create during downtime into a room when
   the bot starts again.

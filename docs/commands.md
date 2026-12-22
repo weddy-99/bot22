@@ -47,6 +47,7 @@ DISCORD_TEST_GUILD_ID=123456789012345678
 | `/sendsettings` | `src/modules/tempvc/commands/chat-input/sendsettings.js` | Privileged TempVC/admin flow                                          | Private    | Sends the main fixed control panel to a selected channel and stores panel channel/message IDs. |
 | `/setupstaff`   | `src/modules/tempvc/commands/chat-input/setupstaff.js`   | Configured bot owner from `OWNER_ID` or `OWNER_IDS`                   | Private    | Opens menus to toggle privileged panel owners and staff roles.                                 |
 | `/panel`        | `src/modules/tempvc/commands/chat-input/panel.js`        | Configured owner, Discord app owner, or stored privileged owner       | Private    | Opens panel customization controls for text, footer, author, color, and button emojis.         |
+| `/camera`       | `src/modules/tempvc/commands/chat-input/camera.js`       | User needs Administrator.                                             | Private    | Marks a voice channel as a camera room, sets the grace window, or turns the requirement off.   |
 
 ### `/setup`
 
@@ -120,6 +121,30 @@ Important current behavior:
 - There is no Panel Design Mode.
 - There is no user-provided panel image URL flow.
 - Image design is fixed by the local Canva asset.
+
+### `/camera`
+
+Options:
+
+| Option    | Type    | Required | Meaning                                                       |
+| --------- | ------- | -------- | ------------------------------------------------------------- |
+| `channel` | Channel | No       | Voice channel where an open camera is required.               |
+| `grace`   | Integer | No       | Seconds allowed with the camera off, 30 to 600, default `60`. |
+| `off`     | Boolean | No       | Turns the camera requirement off for the guild.               |
+
+Example:
+
+```text
+/camera channel:#Camera room grace:60
+```
+
+Expected result:
+
+- Every member in that channel with the camera off gets a DM right away and is
+  disconnected after the grace window if the camera stays off.
+- Opening the camera cancels the window.
+- The channel must be a permanent voice channel, not the Join to Create channel
+  and not a temporary room.
 
 ## TempVC Room Commands
 

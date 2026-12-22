@@ -30,6 +30,7 @@ npm run test:watch
 | `tests/panel.test.js`                     | TempVC panel utilities.                             |
 | `tests/temp-voice-hardening.test.js`      | TempVC safety/hardening behavior.                   |
 | `tests/temp-voice-recovery.test.js`       | TempVC recovery behavior.                           |
+| `tests/camera-gate.test.js`               | Camera gate state machine and service behavior.     |
 
 ## Good Tests To Add
 

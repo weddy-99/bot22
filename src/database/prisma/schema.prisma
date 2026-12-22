@@ -46,24 +46,39 @@ model GuildSettings {
 }
 
 model TempVoiceConfig {
-  guildId           String   @id @map("_id")
-  categoryId        String   @map("category_id")
-  creatorChannelId  String   @unique @map("creator_channel_id")
-  logChannelId      String?  @map("log_channel_id")
-  panelChannelId    String?  @map("panel_channel_id")
-  panelMessageId    String?  @map("panel_message_id")
-  locale            String   @default("en-US")
-  defaultRoomName   String   @default("{username}'s Room") @map("default_room_name")
-  defaultUserLimit  Int      @default(0) @map("default_user_limit")
-  defaultBitrate    Int      @default(64000) @map("default_bitrate")
-  createTextChannel Boolean  @default(false) @map("create_text_channel")
-  staffRoleIds      String[] @default([]) @map("staff_role_ids")
-  enabled           Boolean  @default(true)
-  createdAt         DateTime @default(now()) @map("created_at")
-  updatedAt         DateTime @updatedAt @map("updated_at")
-  guild             Guild    @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  guildId            String   @id @map("_id")
+  categoryId         String   @map("category_id")
+  creatorChannelId   String   @unique @map("creator_channel_id")
+  logChannelId       String?  @map("log_channel_id")
+  panelChannelId     String?  @map("panel_channel_id")
+  panelMessageId     String?  @map("panel_message_id")
+  locale             String   @default("en-US")
+  defaultRoomName    String   @default("{username}'s Room") @map("default_room_name")
+  defaultUserLimit   Int      @default(0) @map("default_user_limit")
+  defaultBitrate     Int      @default(64000) @map("default_bitrate")
+  createTextChannel  Boolean  @default(false) @map("create_text_channel")
+  staffRoleIds       String[] @default([]) @map("staff_role_ids")
+  enabled            Boolean  @default(true)
+  cameraChannelId    String?  @map("camera_channel_id")
+  cameraGraceSeconds Int      @default(60) @map("camera_grace_seconds")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+  guild              Guild    @relation(fields: [guildId], references: [id], onDelete: Cascade)
 
   @@map("temp_voice_configs")
+}
+
+model CameraGatePending {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  guildId    String   @map("guild_id")
+  userId     String   @map("user_id")
+  channelId  String   @map("channel_id")
+  deadlineAt DateTime @map("deadline_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@unique([guildId, userId])
+  @@map("camera_gate_pending")
 }
 
 model TempVoiceRoom {

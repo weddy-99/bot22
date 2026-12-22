@@ -434,5 +434,19 @@
     "confirm_prompt": "**Are you sure?** -> Your temporary voice room will be deleted. Please confirm using the button below.",
     "deleting": "⏳ Deleting room...",
     "not_found": "❌ Room not found or already deleted."
+  },
+  "camera": {
+    "dm_warn": "Your camera is off you have one minute before you are removed from the room",
+    "dm_kick": "You were removed from the room because your camera was off turn it on right away if you come back",
+    "set": "Camera room is now {channel} the grace is {seconds} seconds",
+    "off": "The camera requirement is off",
+    "status": "Camera room {channel} the grace is {seconds} seconds",
+    "no_room": "No camera room is set",
+    "not_voice": "Choose a voice channel",
+    "creator_channel": "That is the Join to Create channel choose another room",
+    "temp_room": "That is a temporary room it is deleted on its own choose a fixed room",
+    "not_configured": "Temp VC is not configured in this server run setup first",
+    "mention": "{user} your camera is off you have one minute before you are removed from the room",
+    "mention_kick": "{user} was removed because the camera was off"
   }
 }
